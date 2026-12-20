@@ -1,0 +1,14 @@
+BDEPEND=dev-vcs/git app-misc/jq chromeos-base/chromite-sdk dev-util/gn dev-util/ninja
+DEFINED_PHASES=compile configure info install setup test unpack
+DEPEND=dev-libs/expat chromeos-base/cros-camera-android-deps chromeos-base/cros-camera-libs media-libs/libsync media-libs/rockchip-isp1-3a-libs-bin media-libs/libyuv sys-kernel/linux-headers virtual/jpeg:0 virtual/pkgconfig >=chromeos-base/libchrome-0.0.1-r803:0=[cros-debug=] dev-cpp/gtest:= >=chromeos-base/libbrillo-0.0.1-r2289:= cros_host? ( dev-util/gn ) >=dev-cpp/gtest-1.10.0:=
+DESCRIPTION=Rockchip ISP1 Chrome OS camera HAL
+EAPI=7
+IUSE=march_alderlake march_armv8 march_bdver4 march_corei7 march_goldmont march_silvermont march_skylake march_tigerlake march_tremont march_znver1 cros_host cros_workon_tree_f91b6afd5f2ae04ee9a2c19109a3a4a36f7659e6_7e22014f07fcc3faa5fb98a17f81dc91b4ca47ba_22d0ba859ae649d8e206e39ff2ceb7c0d0a7b206 cros-debug fuzzer asan cfi cfi_diag cfi_recover coverage fuzzer msan thinlto tsan ubsan compdb_only compilation_database +cpp20 cros_host function_elimination_experiment lto_experiment test
+KEYWORDS=-* arm arm64
+LICENSE=Apache-2.0
+PROPERTIES=live
+RDEPEND=dev-libs/expat chromeos-base/cros-camera-android-deps chromeos-base/cros-camera-libs media-libs/libsync media-libs/rockchip-isp1-3a-libs-bin >=chromeos-base/libchrome-0.0.1-r803:0=[cros-debug=] >=chromeos-base/libbrillo-0.0.1-r2289:=
+REQUIRED_USE=?? ( march_alderlake march_bdver4 march_corei7 march_goldmont march_silvermont march_skylake march_tigerlake march_tremont march_znver1 ) ^^ ( amd64 arm arm64 ) cfi? ( thinlto ) cfi_diag? ( cfi ) cfi_recover? ( cfi_diag )
+SLOT=0
+_eclasses_=cros-camera	fce3242a1f0e416cd1e2cd4d50765677	cros-constants	676fcfd1679a06bba553adf90e231454	cros-credentials	dd20060574e24cba5fa46d205f9aba0c	cros-debug	af551fd1f4be5284c65a5f020aa73c5c	cros-fuzzer	84a11d1ae67e44213942468798d0c105	cros-sanitizers	a5b78c3e020a29d9c661e1527d8c574d	cros-workon	6b29d2f6c3bd9a03d928a2ce8ed9307d	flag-o-matic	ad475baa777c9978fa035216c8264a10	git-2	d6a1d7d3b4c4fff2fba86e3f53beeb0f	libchrome	84a911cdf2eb95f651e86cd39c89d0f7	libchrome-version	1b84b4a19b4307c64c936eb9c90549af	multilib	2477ebe553d3e4d2c606191fe6c33602	multiprocessing	c3cf317581e5bd068a4b851f03dd8cba	platform	b50c9bc6b163ca4aabfd8f2595dfcce2	toolchain-funcs	528ab0a9e1ee02c57524ad3bede3c57e
+_md5_=1f36f934f21d3365783fc2acaa1567b9
