@@ -33,6 +33,24 @@ fi
 PUSE="$CROS_SRC/out/build/$BOARD/etc/portage/package.use"
 sudo mkdir -p "$PUSE"
 echo "*/* -kernel-5_4 kernel-$TUNKI_KERNEL $TUNKI_USE_EXTRA" | sudo tee "$PUSE/tunki-kernel" >/dev/null
+# Prebuilt Chrome: the source tree has no chromium checkout, so use Google's R150 binpkgs
+# (older version than the ebuilds) by cloning the ebuilds at that version and masking newer ones.
+: "${TUNKI_PREBUILT_CHROME:=1}"
+: "${TUNKI_CHROME_VER:=150.0.7862.0_pre1636704_rc-r1}"
+if [ "$TUNKI_PREBUILT_CHROME" = 1 ]; then
+    CB="$CROS_SRC/src/third_party/chromiumos-overlay/chromeos-base"
+    for p in chrome-icu chromeos-chrome; do
+        if [ ! -f "$CB/$p/$p-$TUNKI_CHROME_VER.ebuild" ]; then
+            src=$(ls "$CB/$p"/$p-150.*.ebuild | head -1)
+            cp "$src" "$CB/$p/$p-$TUNKI_CHROME_VER.ebuild"
+        fi
+    done
+    PMASK="$CROS_SRC/out/build/$BOARD/etc/portage/package.mask"
+    sudo mkdir -p "$PMASK"
+    printf '>chromeos-base/chromeos-chrome-%s\n>chromeos-base/chrome-icu-%s\n' "$TUNKI_CHROME_VER" "$TUNKI_CHROME_VER" | sudo tee "$PMASK/tunki-chrome" >/dev/null
+    # match the USE flags of the prebuilt binpkg so portage accepts it
+    echo "chromeos-base/chromeos-chrome -chrome_media -libinput chrome_debug cros-debug" | sudo tee "$PUSE/tunki-chrome" >/dev/null
+fi
 if [ "$SETUP_ONLY" = 0 ]; then
     cros_sdk -- cros build-packages --board="$BOARD"
     cros_sdk -- cros build-image --board="$BOARD" --no-enable-rootfs-verification test
